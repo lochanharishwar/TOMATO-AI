@@ -1,0 +1,99 @@
+services:
+  - type: web
+    name: tomato-ai-platform
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /ready
+    autoDeployTrigger: commit
+
+    envVars:
+      - key: APP_NAME
+        value: Tomato AI Platform
+
+      - key: APP_ENV
+        value: production
+
+      - key: APP_HOST
+        value: 0.0.0.0
+
+      - key: APP_PORT
+        value: "8080"
+
+      - key: PORT
+        value: "8080"
+
+      - key: DEBUG
+        value: "false"
+
+      - key: DATABASE_URL
+        sync: false
+
+      - key: REDIS_URL
+        sync: false
+
+      - key: SECRET_KEY
+        sync: false
+
+      - key: ADMIN_PASSWORD
+        sync: false
+
+      - key: GEMINI_API_KEY
+        sync: false
+
+      - key: GROQ_API_KEY
+        sync: false
+
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+
+      - key: DEFAULT_ROUTING_POLICY
+        value: cheapest
+
+      - key: DEFAULT_RPM
+        value: "60"
+
+      - key: DEFAULT_BUDGET_INR
+        value: "20"
+
+      - key: DEFAULT_TOKEN_BUDGET
+        value: "100000"
+
+      - key: CACHE_ENABLED
+        value: "true"
+
+      - key: CACHE_SIMILARITY_THRESHOLD
+        value: "0.95"
+
+      - key: CACHE_TTL_SECONDS
+        value: "3600"
+
+      - key: PROVIDER_TIMEOUT_SECONDS
+        value: "30"
+
+      - key: MAX_RETRIES
+        value: "2"
+
+      - key: CIRCUIT_BREAKER_THRESHOLD
+        value: "3"
+
+      - key: CIRCUIT_BREAKER_COOLDOWN_SECONDS
+        value: "30"
+
+      - key: ENABLE_EVAL_HOOKS
+        value: "true"
+
+      - key: ENABLE_CHAOS_TESTING
+        value: "true"
+
+      - key: TOMATO_BOOTSTRAP
+        value: "true"
