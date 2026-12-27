@@ -573,8 +573,8 @@ export default function Prompts() {
         </div>
       </header>
 
-      {error && <div className="gw-message gw-error">{error}</div>}
-      {notice && <div className="gw-message gw-success">{notice}</div>}
+      {error && <div className="gw-message gw-error" role="alert">{error}</div>}
+      {notice && <div className="gw-message gw-success" role="status">{notice}</div>}
 
       <div className="pe-tabs">
         {[
@@ -584,6 +584,7 @@ export default function Prompts() {
         ].map(([value, label]) =>
           <button key={value}
             className={tab === value ? 'gw-choice chosen' : 'gw-choice'}
+            aria-pressed={tab === value}
             onClick={() => setTab(value)}>
             {label}
           </button>
@@ -1042,7 +1043,7 @@ export default function Prompts() {
                 )}
 
                 {run.summary?.error && (
-                  <div className="gw-message gw-error">
+                  <div className="gw-message gw-error" role="alert">
                     {run.summary.error}
                   </div>
                 )}
