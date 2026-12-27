@@ -18,22 +18,35 @@ export default function App() {
     Boolean(sessionStorage.getItem(TOKEN_KEY)),
   )
 
+  const [loginOpen, setLoginOpen] = useState(false)
+
   function logout() {
     sessionStorage.removeItem(TOKEN_KEY)
+    window.history.replaceState(null, '', window.location.pathname)
     setAuthenticated(false)
+    setLoginOpen(false)
   }
 
   useEffect(() => {
+    const requestLive = () => setLoginOpen(true)
     window.addEventListener('tomato-expired', logout)
-    return () => window.removeEventListener('tomato-expired', logout)
+    window.addEventListener('tomato-live-request', requestLive)
+
+    return () => {
+      window.removeEventListener('tomato-expired', logout)
+      window.removeEventListener('tomato-live-request', requestLive)
+    }
   }, [])
 
-  if (!authenticated) return <Login onLogin={() => setAuthenticated(true)} />
-
   return (
-    <BrowserRouter>
+    <>
+    <BrowserRouter key={authenticated ? 'live' : 'demo'}>
       <Routes>
-        <Route element={<Layout logout={logout} />}>
+        <Route element={<Layout
+          logout={logout}
+          live={authenticated}
+          onLive={() => setLoginOpen(true)}
+        />}>
           <Route index element={<Suspense fallback={<Loading />}><Overview /></Suspense>} />
           <Route path="/gateway" element={<Suspense fallback={<Loading />}><Gateway /></Suspense>} />
           <Route path="/prompts" element={<Suspense fallback={<Loading />}><Prompts /></Suspense>} />
@@ -45,5 +58,17 @@ export default function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+
+    {loginOpen && !authenticated && (
+      <Login
+        onLogin={() => {
+          window.history.replaceState(null, '', window.location.pathname)
+          setAuthenticated(true)
+          setLoginOpen(false)
+        }}
+        onCancel={() => setLoginOpen(false)}
+      />
+    )}
+    </>
   )
 }

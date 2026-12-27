@@ -1,10 +1,21 @@
-import { useState } from 'react'
-import { ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, Eye, EyeOff, LockKeyhole, X } from 'lucide-react'
 import { api, TOKEN_KEY } from '../lib/api'
-import { Brand } from '../components/Layout'
 import { Button, ErrorBox } from '../components/ui'
 
-export default function Login({ onLogin }: { onLogin: () => void }) {
+export default function Login({
+  onLogin, onCancel,
+}: {
+  onLogin: () => void
+  onCancel: () => void
+}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const element = dialog.current
+    if (element && !element.open) element.showModal()
+    return () => element?.close()
+  }, [])
   const [password, setPassword] = useState('')
   const [visible, setVisible] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -28,12 +39,23 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
   }
 
   return (
-    <div className="login-page">
-      <div className="login-top"><Brand /></div>
-      <div className="login-content">
-        <div className="login-signin">
+    <dialog
+      ref={dialog}
+      className="workspace-dialog"
+      aria-label="Access live workspace"
+      onCancel={event => {
+        event.preventDefault()
+        if (!busy) onCancel()
+      }}
+    >
+      <button className="icon-button workspace-dialog-close"
+        type="button" aria-label="Close sign in"
+        disabled={busy} onClick={onCancel}>
+        <X size={19} />
+      </button>
+      <div className="login-signin">
           <div className="login-icon"><LockKeyhole size={23} strokeWidth={1.8} /></div>
-          <h1>Administrator sign in</h1>
+          <h1>Access live workspace</h1>
           <p>Access your Tomato AI workspace.</p>
           <form className="login-form" onSubmit={event => { event.preventDefault(); void login() }}>
             <label htmlFor="admin-password">Password</label>
@@ -50,9 +72,15 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
               {busy ? 'Signing in...' : 'Sign in'} {!busy && <ArrowRight size={17} />}
             </Button>
           </form>
-        </div>
+        <button
+          type="button"
+          className="workspace-cancel"
+          disabled={busy}
+          onClick={onCancel}
+        >
+          Continue exploring demo
+        </button>
       </div>
-      <footer className="login-footer">Tomato AI Platform</footer>
-    </div>
+    </dialog>
   )
 }

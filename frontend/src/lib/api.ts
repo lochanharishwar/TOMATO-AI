@@ -1,3 +1,5 @@
+import { demoApi } from './demo'
+
 export const TOKEN_KEY = 'tomato_admin_token'
 
 export async function api<T>(
@@ -5,6 +7,10 @@ export async function api<T>(
   options: RequestInit = {},
 ): Promise<T> {
   const token = sessionStorage.getItem(TOKEN_KEY)
+
+  if (!token && !['/api/auth/login', '/ready', '/openapi.json'].includes(path)) {
+    return demoApi(path, options) as T
+  }
 
   const headers = new Headers(options.headers)
 

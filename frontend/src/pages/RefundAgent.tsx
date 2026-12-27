@@ -5,7 +5,7 @@ import {
   RefreshCw, Plus, History, ExternalLink,
   Activity, CheckCircle2
 } from 'lucide-react'
-import { api } from '../lib/api'
+import { api, TOKEN_KEY } from '../lib/api'
 import './gateway.css'
 import './refund-agent.css'
 
@@ -224,6 +224,17 @@ export default function RefundAgent() {
     setOrderId(orderRows[0]?.id ?? '')
 
     await loadSessions(selectedTeam)
+
+    if (!sessionStorage.getItem(TOKEN_KEY) && selectedTeam) {
+      const examples = await api<Session[]>(
+        `${base}/sessions?team_id=${encodeURIComponent(selectedTeam)}`
+      )
+
+      if (examples[0]) {
+        setSession(examples[0])
+        setOrderId(examples[0].order_id)
+      }
+    }
   }
 
   useEffect(() => {

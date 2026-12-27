@@ -100,7 +100,25 @@ try {
 
   console.log('\n[LOGIN VERIFICATION]')
 
+  console.log('Checking password-free demo pages...')
+
+  for (const section of sections) {
+    await page.goto(origin + section.route)
+    await page.getByRole('heading', {
+      name: section.heading,
+    }).first().waitFor()
+
+    await page.locator('.demo-notice').waitFor()
+
+    console.log(`[PASS] Demo: ${section.title}`)
+  }
+
   await page.goto(origin)
+
+  await page.getByRole('button', {
+    name: 'Access live workspace',
+    exact: true,
+  }).click()
 
   const passwordField = page.locator(
     'input[type="password"]'

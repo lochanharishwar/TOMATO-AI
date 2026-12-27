@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Play, Square, Trash2 } from 'lucide-react'
 
 import { Button, ErrorBox, PageHeader, Panel } from '../components/ui'
-import { latency } from '../lib/api'
+import { latency, TOKEN_KEY } from '../lib/api'
 
 const initialRequest = JSON.stringify({
   model: 'auto',
@@ -15,12 +15,17 @@ const initialRequest = JSON.stringify({
 }, null, 2)
 
 export default function Playground() {
+  const demo = !sessionStorage.getItem(TOKEN_KEY)
   const [key, setKey] = useState('')
   const [body, setBody] = useState(initialRequest)
   const [chaos, setChaos] = useState('')
   const [bypass, setBypass] = useState(false)
 
-  const [result, setResult] = useState('')
+  const [result, setResult] = useState(
+    demo
+      ? 'Example response: An AI gateway centralizes access, routing, usage and reliability across model providers.'
+      : ''
+  )
   const [raw, setRaw] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -30,6 +35,11 @@ export default function Playground() {
   const controller = useRef<AbortController | null>(null)
 
   async function run() {
+    if (demo) {
+      window.dispatchEvent(new Event('tomato-live-request'))
+      return
+    }
+
     setError('')
     setResult('')
     setRaw('')
@@ -213,8 +223,8 @@ export default function Playground() {
           />
 
           <div className="button-row">
-            <Button disabled={busy || !key.trim()} onClick={() => void run()}>
-              <Play size={16} /> {busy ? 'Running...' : 'Run request'}
+            <Button disabled={busy || (!demo && !key.trim())} onClick={() => void run()}>
+              <Play size={16} /> {demo ? 'Access live playground' : busy ? 'Running...' : 'Run request'}
             </Button>
 
             {busy && (

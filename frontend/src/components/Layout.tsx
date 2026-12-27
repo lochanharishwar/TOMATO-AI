@@ -37,7 +37,13 @@ export function Brand() {
   )
 }
 
-export default function Layout({ logout }: { logout: () => void }) {
+export default function Layout({
+  logout, live, onLive,
+}: {
+  logout: () => void
+  live: boolean
+  onLive: () => void
+}) {
   const navigate = useNavigate()
   const location = useLocation()
   const [search, setSearch] = useState('')
@@ -78,6 +84,29 @@ export default function Layout({ logout }: { logout: () => void }) {
       <aside id="workspace-nav" className={`sidebar ${open ? 'sidebar-open' : ''}`} aria-label="Workspace navigation">
         <Brand />
         <button ref={closeRef} type="button" className="mobile-close icon-button" onClick={close} aria-label="Close navigation"><X size={20} /></button>
+        <div className="workspace-selector">
+          <div className="workspace-current">
+            <i className={live ? 'live-dot' : 'demo-dot'} />
+            <div>
+              <strong>{live ? 'Live workspace' : 'Demo workspace'}</strong>
+              <small>{live ? 'Production' : 'Read-only sample data'}</small>
+            </div>
+          </div>
+
+          <button
+            className="workspace-switch"
+            type="button"
+            onClick={() => {
+              setOpen(false)
+              if (live) logout()
+              else onLive()
+            }}
+          >
+            {live ? 'Switch to demo' : 'Access live workspace'}
+            <ChevronRight size={15} />
+          </button>
+        </div>
+
         <nav aria-label="Main menu">
           {groups.map(group => (
             <div className="nav-group" key={group.name}>
@@ -96,8 +125,14 @@ export default function Layout({ logout }: { logout: () => void }) {
         <div className="sidebar-bottom">
           <div className="account">
             <div className="avatar" aria-hidden="true">A</div>
-            <div className="account-info"><strong>Administrator</strong><small>Tomato workspace</small></div>
-            <button className="icon-button logout" onClick={logout} aria-label="Sign out" title="Sign out"><LogOut size={18} /></button>
+            <div className="account-info"><strong>{live ? 'Administrator' : 'Demo visitor'}</strong>
+            <small>{live ? 'Tomato production' : 'Tomato demo'}</small></div>
+            {live && (
+              <button className="icon-button logout" onClick={logout}
+                aria-label="Sign out" title="Sign out">
+                <LogOut size={18} />
+              </button>
+            )}
           </div>
         </div>
       </aside>
@@ -114,6 +149,12 @@ export default function Layout({ logout }: { logout: () => void }) {
           </form>
         </header>
         <main className="main-content" id="main-content" tabIndex={-1}>
+          {!live && (
+            <div className="demo-notice" role="status">
+              <strong>Demo data</strong>
+              <span>Illustrative records. Sign in to make live changes or requests.</span>
+            </div>
+          )}
           <Outlet />
         </main>
       </div>
