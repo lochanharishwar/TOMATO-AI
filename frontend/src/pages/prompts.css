@@ -265,3 +265,19 @@
   .pe-heading-actions { flex-wrap: wrap; width: 100%; }
   .pe-heading-actions select { min-width: 0; flex: 1; }
 }
+
+.pe-tabs { gap: 18px; padding: 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; width: 100%; }
+.pe-tabs button { min-height: 42px; padding: 10px 3px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--muted); box-shadow: none; }
+.pe-tabs button.gw-primary,.pe-tabs button.chosen { border: 0; border-bottom: 2px solid var(--red); border-radius: 0; color: var(--ink); background: transparent; box-shadow: none; }
+.pe-studio,.pe-side { gap: 24px; }
+.pe-prompt,.pe-version { padding: 14px 10px; }
+.pe-prompt strong,.pe-version strong { font-size: 13px; }
+.pe-prompt small { font-size: 12px; line-height: 1.65; }
+.pe-prompt.selected,.pe-version.selected { background: var(--subtle); border-color: var(--border); color: var(--ink); }
+.pe-comparison { background: var(--surface); }
+.pe-code { background: var(--subtle) !important; font-size: 13px; }
+@media (max-width: 640px) { .pe-tabs { gap: 12px; } .pe-tabs button { font-size: 12px; } }
+@media (hover: hover) and (pointer: fine) { .pe-tabs button:not(:disabled):hover { background: transparent; color: var(--ink); } .pe-tabs button.gw-primary:not(:disabled):hover,.pe-tabs button.chosen:not(:disabled):hover { border-color: transparent transparent var(--red); } }
+.pe-side > .gw-panel { padding: 20px 0 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+.pe-side > .gw-panel:first-child { padding-top: 4px; border-top: 0; }
+@media (max-width: 1300px) { .pe-side > .gw-panel:first-child { border-top: 1px solid var(--border); padding-top: 20px; } }

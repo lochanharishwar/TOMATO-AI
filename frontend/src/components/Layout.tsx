@@ -110,7 +110,7 @@ export default function Layout({ logout }: { logout: () => void }) {
             navigate(`/traces?search=${encodeURIComponent(search.trim())}`)
           }}>
             <Search size={17} aria-hidden="true" />
-            <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search requests, traces..." aria-label="Search requests, traces" />
+            <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Find traces..." aria-label="Search requests, traces" />
           </form>
         </header>
         <main className="main-content" id="main-content" tabIndex={-1}>

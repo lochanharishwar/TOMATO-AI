@@ -22,7 +22,7 @@ const screenshots=process.env.TOMATO_SCREENSHOTS
 if(screenshots) await mkdir(screenshots,{recursive:true})
 const scenarios=[['/','Overview'],['/gateway','Gateway & Teams'],['/prompts','Prompts & Evals'],['/traces','Traces'],['/agent','Refund Agent'],['/playground','API Playground'],['/documentation','Documentation']]
 try {
-  for(const viewport of [{width:1440,height:1000},{width:390,height:844},{width:320,height:750}]){
+  for(const viewport of [{width:1440,height:1000},{width:1024,height:900},{width:768,height:1024},{width:390,height:844},{width:320,height:750}]){
     const context=await browser.newContext({viewport,reducedMotion:viewport.width<500?'reduce':'no-preference'})
     const page=await context.newPage()
     page.on('pageerror',e=>failures.push(`${viewport.width}: ${e.message}`))
@@ -119,5 +119,5 @@ try {
     await context.close()
   }
   assert.deepEqual(failures,[])
-  console.log('Redesign fixture checks passed for all seven pages, 3 viewport sizes and selected interactive controls.')
+  console.log('Redesign fixture checks passed for all seven pages, 5 viewport sizes and selected interactive controls.')
 } finally { await browser.close() }

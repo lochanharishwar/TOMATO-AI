@@ -326,7 +326,8 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
-.doc-tabs,.doc-language-tabs { gap: 4px; padding: 3px; border: 1px solid var(--border); background: var(--subtle); border-radius: 8px; width: fit-content; max-width: 100%; }
+.doc-tabs { gap: 18px; border-bottom: 1px solid var(--border); width: 100%; }
+.doc-language-tabs { gap: 4px; padding: 3px; border: 1px solid var(--border); background: var(--subtle); border-radius: 6px; width: fit-content; max-width: 100%; }
 .doc-tabs .gw-button,.doc-language-tabs .gw-button,.doc-tabs .gw-choice,.doc-language-tabs .gw-choice { border-color: transparent; background: transparent; box-shadow: none; }
 .doc-tabs .gw-primary,.doc-language-tabs .gw-primary,.doc-tabs .chosen,.doc-language-tabs .chosen { background: var(--surface); color: var(--ink); border-color: var(--border); box-shadow: var(--shadow-sm); }
 .doc-steps > div > span { background: var(--accent-soft); color: var(--red); border-radius: 7px; }
@@ -345,3 +346,18 @@
 .doc-node svg { color: var(--red); }
 .doc-guide p { max-width: 65ch; }
 .doc-stat strong { font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+
+.doc-tabs button { min-height: 42px; padding: 10px 3px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--muted); box-shadow: none; }
+.doc-tabs button.gw-primary,.doc-tabs button.chosen { border: 0; border-bottom: 2px solid var(--red); border-radius: 0; color: var(--ink); background: transparent; box-shadow: none; }
+.doc-main-grid,.doc-reference-grid,.doc-stack { gap: 24px; }
+.doc-steps { gap: 30px; }
+.doc-steps p,.doc-guide p,.doc-error p { font-size: 15px; line-height: 1.8; max-width: 50ch; }
+.doc-steps strong,.doc-guide summary { font-size: 16px; }
+.doc-guide { padding: 20px 0; }
+.doc-steps > div > span { background: transparent; border: 1px solid var(--border-strong); color: var(--ink); border-radius: 50%; }
+.doc-node small { font-size: 13px; line-height: 1.75; }
+.doc-node { background: var(--subtle); }
+.doc-main-node { background: var(--accent-soft); }
+.doc-endpoint.selected { background: var(--subtle); color: var(--ink); }
+@media (max-width: 640px) { .doc-tabs { gap: 12px; } .doc-tabs button { font-size: 12px; } }
+@media (hover: hover) and (pointer: fine) { .doc-tabs button:not(:disabled):hover { background: transparent; color: var(--ink); } .doc-tabs button.gw-primary:not(:disabled):hover,.doc-tabs button.chosen:not(:disabled):hover { border-color: transparent transparent var(--red); } }

@@ -479,3 +479,22 @@
   .ra-composer textarea { flex-basis: 100%; }
   .ra-scenario { padding: 11px; }
 }
+
+.ra-tabs { gap: 18px; padding: 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; width: 100%; }
+.ra-tabs button { min-height: 42px; padding: 10px 3px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--muted); box-shadow: none; }
+.ra-tabs button.gw-primary,.ra-tabs button.chosen { border: 0; border-bottom: 2px solid var(--red); border-radius: 0; color: var(--ink); background: transparent; box-shadow: none; }
+.ra-layout,.ra-main,.ra-side { gap: 24px; }
+.ra-policy { background: transparent; border: 0; border-block: 1px solid var(--border); border-radius: 0; padding: 16px 0; }
+.ra-safety { font-size: 13px; line-height: 1.8; max-width: 46ch; }
+.ra-welcome { max-width: 360px; text-align: left; }
+.ra-welcome svg { color: var(--muted); }
+.ra-welcome p,.ra-bubble { font-size: 15px; line-height: 1.8; max-width: 50ch; }
+.ra-bubble { max-width: min(85%,50ch); border: 0; }
+.ra-order-icon { background: var(--subtle); color: var(--muted); }
+.ra-details { font-size: 13px; gap: 13px 8px; }
+.ra-tool-list > div { font-size: 12px; }
+@media (max-width: 640px) { .ra-tabs { gap: 12px; } .ra-tabs button { font-size: 12px; } }
+@media (hover: hover) and (pointer: fine) { .ra-tabs button:not(:disabled):hover { background: transparent; color: var(--ink); } .ra-tabs button.gw-primary:not(:disabled):hover,.ra-tabs button.chosen:not(:disabled):hover { border-color: transparent transparent var(--red); } }
+.ra-side > .gw-panel { padding: 20px 0 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+.ra-side > .gw-panel:first-child { padding-top: 4px; border-top: 0; }
+@media (max-width: 1300px) { .ra-side > .gw-panel:first-child { border-top: 1px solid var(--border); padding-top: 20px; } }
