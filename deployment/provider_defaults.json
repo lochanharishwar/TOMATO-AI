@@ -1,0 +1,30 @@
+[
+  {
+    "name": "gemini",
+    "model": "gemini-2.5-flash",
+    "enabled": true,
+    "priority": 1,
+    "quality_score": null,
+    "average_latency_ms": 1530.46,
+    "input_cost_per_million_inr": "150.000000",
+    "output_cost_per_million_inr": "750.000000",
+    "timeout_seconds": 30,
+    "max_retries": 2,
+    "circuit_threshold": 3,
+    "cooldown_seconds": 30
+  },
+  {
+    "name": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "enabled": true,
+    "priority": 2,
+    "quality_score": null,
+    "average_latency_ms": 347.28,
+    "input_cost_per_million_inr": "80.000000",
+    "output_cost_per_million_inr": "400.000000",
+    "timeout_seconds": 30,
+    "max_retries": 2,
+    "circuit_threshold": 3,
+    "cooldown_seconds": 30
+  }
+]
