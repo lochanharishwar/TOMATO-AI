@@ -366,8 +366,8 @@ Invoke-RestMethod \`
         </div>
       </header>
 
-      {error && <div className="gw-message gw-error">{error}</div>}
-      {notice && <div className="gw-message gw-success">{notice}</div>}
+      {error && <div className="gw-message gw-error" role="alert">{error}</div>}
+      {notice && <div className="gw-message gw-success" role="status">{notice}</div>}
 
       <div className="doc-tabs">
         {[
@@ -379,6 +379,7 @@ Invoke-RestMethod \`
         ].map(([id, label]) => (
           <button key={id}
             className={tab === id ? 'gw-choice chosen' : 'gw-choice'}
+            aria-pressed={tab === id}
             onClick={() => setTab(id)}>
             {label}
           </button>
@@ -434,6 +435,7 @@ Invoke-RestMethod \`
                 ].map(([id, label]) => (
                   <button key={id}
                     className={language === id ? 'gw-choice chosen' : 'gw-choice'}
+                    aria-pressed={language === id}
                     onClick={() => setLanguage(id)}>
                     {label}
                   </button>

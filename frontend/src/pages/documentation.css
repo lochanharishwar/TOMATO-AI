@@ -38,8 +38,8 @@
     place-items: center;
     width: 27px;
     height: 27px;
-    background: #f8e8e3;
-    color: #bd1e30;
+    background: var(--accent-soft);
+    color: var(--red);
     border-radius: 50%;
     font-size: 12px;
     font-weight: 600;
@@ -53,13 +53,13 @@
 .doc-steps p {
     font-size: 12px;
     line-height: 1.75;
-    color: #827579;
+    color: var(--muted);
     margin: 6px 0;
 }
 
 .doc-steps a {
     font-size: 12px;
-    color: #b62634;
+    color: var(--red);
 }
 
 .doc-steps code {
@@ -70,8 +70,8 @@
 .doc-code {
     position: relative;
     border-radius: 7px;
-    background: #24212a;
-    color: #f1e9e5;
+    background: #282724;
+    color: var(--border);
     margin: 13px 0;
     min-width: 0;
 }
@@ -95,10 +95,10 @@
     align-items: center;
     gap: 5px;
     padding: 6px 9px;
-    color: #f1e9e5;
-    border: 1px solid #52464d;
+    color: var(--border);
+    border: 1px solid var(--ink);
     border-radius: 4px;
-    background: #36313a;
+    background: var(--ink);
     font-size: 11px;
 }
 
@@ -112,7 +112,7 @@
 .doc-url {
     display: block;
     padding: 10px;
-    background: #f4eeea;
+    background: var(--subtle);
     border-radius: 5px;
     overflow-wrap: anywhere;
     font-size: 12px;
@@ -122,7 +122,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    border-bottom: 1px solid #ece4df;
+    border-bottom: 1px solid var(--border);
     padding: 12px 0;
 }
 
@@ -132,7 +132,7 @@
 
 .doc-stat span {
     font-size: 11px;
-    color: #887c7f;
+    color: var(--muted);
 }
 
 .doc-error {
@@ -140,19 +140,19 @@
     align-items: baseline;
     gap: 10px;
     padding: 7px 0;
-    border-bottom: 1px solid #ece4df;
+    border-bottom: 1px solid var(--border);
 }
 
 .doc-error span {
     font-size: 12px;
     font-weight: 600;
-    color: #b62232;
+    color: var(--red);
 }
 
 .doc-error p {
     font-size: 11px;
     margin: 0;
-    color: #716569;
+    color: var(--muted);
     line-height: 1.7;
 }
 
@@ -175,10 +175,10 @@
     align-items: center;
     gap: 7px;
     text-align: left;
-    color: #4a3f41;
+    color: var(--ink);
     background: transparent;
     border: 0;
-    border-bottom: 1px solid #ece4df;
+    border-bottom: 1px solid var(--border);
     padding: 11px 6px;
     font-size: 11px;
 }
@@ -189,8 +189,8 @@
 }
 
 .doc-endpoint.selected {
-    background: #fbece8;
-    color: #bc2330;
+    background: var(--accent-soft);
+    color: var(--red);
 }
 
 .doc-method {
@@ -198,31 +198,31 @@
     display: inline-block;
     padding: 4px 6px;
     border-radius: 4px;
-    background: #ece7e4;
-    color: #51454a;
+    background: var(--border);
+    color: var(--ink);
     font-size: 10px;
     font-weight: 650;
 }
 
 .doc-method.get {
-    color: #36734b;
-    background: #e5efe5;
+    color: var(--green);
+    background: var(--green-soft);
 }
 
 .doc-method.post {
-    color: #ad2630;
-    background: #f8e4e2;
+    color: var(--red);
+    background: var(--accent-soft);
 }
 
 .doc-method.patch,
 .doc-method.put {
-    color: #9b6e29;
-    background: #f7ecd9;
+    color: var(--warning);
+    background: var(--warning-soft);
 }
 
 .doc-method.delete {
-    color: #a92b36;
-    background: #f7e0e1;
+    color: var(--red);
+    background: var(--accent-soft);
 }
 
 .doc-architecture {
@@ -235,9 +235,9 @@
 
 .doc-node {
     padding: 20px;
-    border: 1px solid #e5dcd7;
+    border: 1px solid var(--border);
     border-radius: 7px;
-    background: #faf6f2;
+    background: var(--subtle);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -247,7 +247,7 @@
 }
 
 .doc-node svg {
-    color: #bc2634;
+    color: var(--red);
 }
 
 .doc-node strong {
@@ -256,18 +256,18 @@
 
 .doc-node small {
     font-size: 11px;
-    color: #827579;
+    color: var(--muted);
     line-height: 1.7;
 }
 
 .doc-main-node {
-    background: #faede8;
-    border-color: #e3bcb6;
+    background: var(--subtle);
+    border-color: var(--border-strong);
 }
 
 .doc-connector {
     font-size: 13px;
-    color: #827579;
+    color: var(--muted);
     padding: 4px;
 }
 
@@ -289,7 +289,7 @@
 }
 
 .doc-guide {
-    border-bottom: 1px solid #e8dfda;
+    border-bottom: 1px solid var(--border);
     padding: 15px 0;
 }
 
@@ -302,7 +302,7 @@
 .doc-guide p {
     max-width: 680px;
     font-size: 13px;
-    color: #716569;
+    color: var(--muted);
     line-height: 1.85;
 }
 
@@ -326,3 +326,22 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+.doc-tabs,.doc-language-tabs { gap: 4px; padding: 3px; border: 1px solid var(--border); background: var(--subtle); border-radius: 8px; width: fit-content; max-width: 100%; }
+.doc-tabs .gw-button,.doc-language-tabs .gw-button,.doc-tabs .gw-choice,.doc-language-tabs .gw-choice { border-color: transparent; background: transparent; box-shadow: none; }
+.doc-tabs .gw-primary,.doc-language-tabs .gw-primary,.doc-tabs .chosen,.doc-language-tabs .chosen { background: var(--surface); color: var(--ink); border-color: var(--border); box-shadow: var(--shadow-sm); }
+.doc-steps > div > span { background: var(--accent-soft); color: var(--red); border-radius: 7px; }
+.doc-code { background: #282724; color: #eeeae3; border-radius: 9px; }
+.doc-code pre { font-family: "JetBrains Mono", Consolas, monospace; line-height: 1.7; }
+.doc-copy { background: #393833; border: 1px solid #57554e; color: #eeeae3; border-radius: 6px; padding: 8px; }
+.doc-url { background: var(--subtle); }
+.doc-endpoint { border-color: var(--border); border-radius: 6px; }
+.doc-endpoint.selected { background: var(--accent-soft); color: #a92d24; }
+.doc-method.get { color: var(--green); background: var(--green-soft); }
+.doc-method.post { color: #a92d24; background: var(--accent-soft); }
+.doc-method.patch,.doc-method.put { color: var(--warning); background: var(--warning-soft); }
+.doc-method.delete { color: #a62a2b; background: var(--accent-soft); }
+.doc-node { background: var(--background); border-color: var(--border); border-radius: 9px; overflow-wrap: anywhere; }
+.doc-main-node { background: var(--accent-soft); border-color: #efcbc3; }
+.doc-node svg { color: var(--red); }
+.doc-guide p { max-width: 65ch; }
+.doc-stat strong { font-variant-numeric: tabular-nums; letter-spacing: -.03em; }

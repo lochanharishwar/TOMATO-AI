@@ -46,8 +46,8 @@
     gap: 8px;
     border: 1px solid transparent;
     background: transparent;
-    border-bottom: 1px solid #eee5e1;
-    color: #302327;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
     text-align: left;
     padding: 13px 10px;
     font-size: 12px;
@@ -63,27 +63,29 @@
 .pe-prompt small {
     display: block;
     font-size: 10px;
-    color: #887c7f;
+    color: var(--muted);
     margin-top: 5px;
     overflow-wrap: anywhere;
 }
 
 .pe-prompt.selected,
 .pe-version.selected {
-    background: #fcf0ee;
-    border-color: #efd8d4;
-    color: #b52632;
+    background: var(--subtle);
+    border-color: var(--accent-soft);
+    color: var(--red);
 }
 
+@media (hover: hover) and (pointer: fine) {
 .pe-prompt:hover,
 .pe-version:hover {
-    background: #f8f0ed;
+    background: var(--subtle);
+}
 }
 
 .pe-code {
-    font-family: Consolas, 'Courier New', monospace !important;
+    font-family: "JetBrains Mono", Consolas, monospace !important;
     line-height: 1.75;
-    background: #fbf8f4 !important;
+    background: var(--surface) !important;
 }
 
 .pe-editor textarea {
@@ -97,16 +99,16 @@
     gap: 7px;
     margin: 14px 0;
     font-size: 11px;
-    color: #887c7f;
+    color: var(--muted);
 }
 
 .pe-variables strong {
-    color: #423438;
+    color: var(--ink);
 }
 
 .pe-variables code {
-    background: #f7e7e3;
-    color: #aa2631;
+    background: var(--accent-soft);
+    color: var(--red);
     padding: 5px 8px;
     border-radius: 4px;
 }
@@ -133,9 +135,9 @@
 
 .pe-providers span {
     padding: 8px 12px;
-    border: 1px solid #e8dfda;
+    border: 1px solid var(--border);
     border-radius: 5px;
-    background: #faf6f1;
+    background: var(--subtle);
     font-size: 12px;
     font-weight: 550;
 }
@@ -149,14 +151,14 @@
 
 .pe-comparison {
     padding: 15px;
-    border: 1px solid #e7dfda;
+    border: 1px solid var(--border);
     border-radius: 7px;
     min-width: 0;
 }
 
 .pe-comparison small {
     font-size: 10px;
-    color: #897a7f;
+    color: var(--muted);
 }
 
 .pe-comparison h3 {
@@ -181,7 +183,7 @@
 }
 
 .pe-comparison dt {
-    color: #827579;
+    color: var(--muted);
 }
 
 .pe-comparison dd {
@@ -237,4 +239,29 @@
     .pe-heading-actions {
         flex-wrap: wrap;
     }
+}
+.pe-tabs { gap: 4px; padding: 3px; border: 1px solid var(--border); background: var(--subtle); width: fit-content; max-width: 100%; border-radius: 8px; }
+.pe-tabs .gw-choice,.pe-tabs .gw-button { background: transparent; border-color: transparent; box-shadow: none; }
+.pe-tabs .chosen,.pe-tabs .gw-primary { color: var(--ink); background: var(--surface); border-color: var(--border); box-shadow: var(--shadow-sm); }
+.pe-studio { grid-template-columns: minmax(190px, .75fr) minmax(300px, 1.7fr) minmax(210px,.8fr); }
+.pe-prompt,.pe-version { min-width: 0; padding: 11px 10px; border: 1px solid transparent; border-radius: 7px; margin-bottom: 3px; }
+.pe-prompt > div,.pe-version > div { min-width: 0; overflow-wrap: anywhere; }
+.pe-prompt strong,.pe-version strong { overflow-wrap: anywhere; }
+.pe-prompt.selected,.pe-version.selected { background: var(--accent-soft); border-color: #f2d6d0; color: #a92d24; }
+.pe-code { background: var(--background) !important; font-size: 12px; }
+.pe-editor textarea { min-height: 112px; }
+.pe-variables code { background: var(--accent-soft); color: var(--red); overflow-wrap: anywhere; }
+.pe-providers { flex-wrap: wrap; }
+.pe-providers span { background: var(--subtle); border-color: var(--border); }
+.pe-comparison { border-color: var(--border); border-radius: 9px; background: var(--background); }
+.pe-accuracy { font-size: 28px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.pe-comparison dd { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (max-width: 1400px) {
+  .pe-studio { grid-template-columns: minmax(180px,.65fr) minmax(0,1.7fr); }
+}
+@media (max-width: 750px) {
+  .pe-studio { grid-template-columns: minmax(0,1fr); }
+  .pe-side { grid-template-columns: minmax(0,1fr); }
+  .pe-heading-actions { flex-wrap: wrap; width: 100%; }
+  .pe-heading-actions select { min-width: 0; flex: 1; }
 }

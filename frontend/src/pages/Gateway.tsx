@@ -263,8 +263,8 @@ export default function Gateway() {
         </button>
       </header>
 
-      {error && <div className="gw-message gw-error">{error}</div>}
-      {notice && <div className="gw-message gw-success">{notice}</div>}
+      {error && <div className="gw-message gw-error" role="alert">{error}</div>}
+      {notice && <div className="gw-message gw-success" role="status">{notice}</div>}
 
       <div className="gw-metrics">
         {[

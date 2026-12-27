@@ -29,9 +29,11 @@ export async function api<T>(
     }
 
     throw new Error(
-      typeof data?.detail === 'string'
-        ? data.detail
-        : `Request failed (${response.status})`,
+      typeof data?.error?.message === 'string'
+        ? data.error.message
+        : typeof data?.detail === 'string'
+          ? data.detail
+          : `Request failed (${response.status})`,
     )
   }
 

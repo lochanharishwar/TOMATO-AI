@@ -47,10 +47,10 @@ import {
 } from '../components/ui'
 
 const colors = [
-  '#DC1018',
-  '#8761DC',
-  '#39B7C5',
-  '#C9C4C8',
+  '#CA382C',
+  '#697BA3',
+  '#44876C',
+  '#C6BEB2',
 ]
 
 export default function Overview() {
@@ -228,7 +228,7 @@ export default function Overview() {
             Compare
           </label>
 
-          <Button variant="outline" onClick={() => setRefresh(n => n + 1)}>
+          <Button variant="outline" disabled={loading} aria-label="Refresh overview" title="Refresh overview" onClick={() => setRefresh(n => n + 1)}>
             <RefreshCw size={15} />
           </Button>
 
@@ -251,7 +251,7 @@ export default function Overview() {
 
       {data && (
         <>
-          <div className="kpi-grid">
+          <div className="kpi-grid" aria-busy={loading}>
             {kpis.map(({ title, value, current, prior, icon: Icon, color, lower }) => {
               const change = prior
                 ? (current - prior) / Math.abs(prior) * 100
@@ -259,12 +259,12 @@ export default function Overview() {
 
               return (
                 <div className="kpi-card" key={title}>
-                  <div className={`kpi-icon icon-${color}`}>
-                    <Icon size={23} />
+                  <div className="kpi-label">
+                    <span>{title}</span>
+                    <div className={`kpi-icon icon-${color}`}><Icon size={15} strokeWidth={1.8} /></div>
                   </div>
 
                   <div className="kpi-content">
-                    <span>{title}</span>
                     <strong>{value}</strong>
 
                     {compare && change !== undefined && (
@@ -286,11 +286,11 @@ export default function Overview() {
                 {chartData.length ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={chartData}>
-                      <CartesianGrid vertical={false} stroke="#eee9e5" />
+                      <CartesianGrid vertical={false} stroke="#e5e4df" strokeDasharray="3 3" />
                       <XAxis dataKey="label" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
                       <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
                       <Tooltip />
-                      <Area type="monotone" dataKey="requests" name="Requests" stroke="#DC1018" strokeWidth={2.5} fill="#FCE1E0" />
+                      <Area type="monotone" dataKey="requests" name="Requests" stroke="#CA382C" strokeWidth={2} fill="#FBECE8" isAnimationActive={false} />
                     </AreaChart>
                   </ResponsiveContainer>
                 ) : <Empty>No requests in this period.</Empty>}
@@ -310,7 +310,9 @@ export default function Overview() {
                             nameKey="provider"
                             innerRadius={43}
                             outerRadius={65}
-                            paddingAngle={1}
+                            paddingAngle={2}
+                            stroke="none"
+                            isAnimationActive={false}
                           >
                             {data.providers.map((p, i) => (
                               <Cell key={p.provider} fill={colors[i % colors.length]} />
@@ -357,19 +359,19 @@ export default function Overview() {
           <div className="dashboard-grid dashboard-middle">
             <Panel title="Cost & token usage">
               <div className="segmented">
-                <button className={costMode === 'cost' ? 'selected' : ''} onClick={() => setCostMode('cost')}>Cost</button>
-                <button className={costMode === 'tokens' ? 'selected' : ''} onClick={() => setCostMode('tokens')}>Tokens</button>
+                <button className={costMode === 'cost' ? 'selected' : ''} aria-pressed={costMode === 'cost'} onClick={() => setCostMode('cost')}>Cost</button>
+                <button className={costMode === 'tokens' ? 'selected' : ''} aria-pressed={costMode === 'tokens'} onClick={() => setCostMode('tokens')}>Tokens</button>
               </div>
 
               <div className="chart small-chart">
                 {chartData.length ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
-                      <CartesianGrid vertical={false} stroke="#eee9e5" />
+                      <CartesianGrid vertical={false} stroke="#e5e4df" strokeDasharray="3 3" />
                       <XAxis dataKey="label" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
                       <YAxis tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
                       <Tooltip />
-                      <Bar dataKey={costMode === 'cost' ? 'spend_inr' : 'total_tokens'} fill="#DC1018" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey={costMode === 'cost' ? 'spend_inr' : 'total_tokens'} fill="#CA382C" radius={[3, 3, 0, 0]} isAnimationActive={false} />
                     </BarChart>
                   </ResponsiveContainer>
                 ) : <Empty>No usage data.</Empty>}
@@ -389,7 +391,7 @@ export default function Overview() {
             <Panel title="Cache insights">
               <div className="cache-display">
                 <div className="cache-ring" style={{
-                  background: `conic-gradient(#2F9E59 ${Number(data.cache_hit_rate)}%, #E8EAE4 0)`,
+                  background: `conic-gradient(#287b54 ${Number(data.cache_hit_rate)}%, #e5e4df 0)`,
                 }}>
                   <div>{Number(data.cache_hit_rate).toFixed(1)}%</div>
                 </div>
@@ -426,7 +428,7 @@ export default function Overview() {
                   </thead>
                   <tbody>
                     {traces.map(trace => (
-                      <tr key={trace.id} className="clickable" onClick={() => navigate(`/traces?trace=${encodeURIComponent(trace.request_id)}`)}>
+                      <tr key={trace.id} className="clickable" tabIndex={0} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); navigate(`/traces?trace=${encodeURIComponent(trace.request_id)}`) } }} onClick={() => navigate(`/traces?trace=${encodeURIComponent(trace.request_id)}`)}>
                         <td className="mono">{new Date(trace.created_at).toLocaleTimeString('en-IN')}</td>
                         <td>{trace.team_name ?? 'Unassigned'}</td>
                         <td>{providerLabel(trace.provider)}</td>

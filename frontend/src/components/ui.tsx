@@ -15,6 +15,7 @@ export function Button({
 }) {
   return (
     <button
+      type="button"
       {...props}
       className={`btn btn-${variant} ${className}`}
     >
@@ -95,9 +96,9 @@ export function PageHeader({
 
 export function Loading() {
   return (
-    <div className="loading">
+    <div className="loading" role="status" aria-live="polite">
       <span className="spinner" />
-      Loading live platform data...
+      Loading workspace…
     </div>
   )
 }

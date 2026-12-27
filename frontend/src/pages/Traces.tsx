@@ -130,6 +130,8 @@ export default function Traces() {
                     <tr
                       key={row.id}
                       className={`clickable ${selected === row.request_id ? 'selected-row' : ''}`}
+                      tabIndex={0}
+                      onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setParams({ trace: row.request_id, search }) } }}
                       onClick={() => setParams({ trace: row.request_id, search })}
                     >
                       <td className="mono" title={row.request_id}>{row.request_id.slice(0, 17)}...</td>
@@ -150,7 +152,7 @@ export default function Traces() {
 
         {selected && (
           <Panel title="Trace details" action={
-            <Button variant="ghost" onClick={() => setParams({ search })}>
+            <Button variant="ghost" aria-label="Close trace details" onClick={() => setParams({ search })}>
               <X size={18} />
             </Button>
           }>

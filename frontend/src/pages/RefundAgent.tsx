@@ -231,10 +231,8 @@ export default function RefundAgent() {
   }, [])
 
   useEffect(() => {
-    chatBottom.current?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest',
-    })
+    const messages = chatBottom.current?.parentElement
+    if (messages) messages.scrollTop = messages.scrollHeight
   }, [session?.messages?.length, sending])
 
   function clearConversation() {
@@ -500,8 +498,8 @@ export default function RefundAgent() {
         </div>
       </header>
 
-      {error && <div className="gw-message gw-error">{error}</div>}
-      {notice && <div className="gw-message gw-success">{notice}</div>}
+      {error && <div className="gw-message gw-error" role="alert">{error}</div>}
+      {notice && <div className="gw-message gw-success" role="status">{notice}</div>}
 
       <div className="ra-tabs">
         {[
@@ -512,6 +510,7 @@ export default function RefundAgent() {
         ].map(([value, label]) => (
           <button key={value}
             className={tab === value ? 'gw-choice chosen' : 'gw-choice'}
+            aria-pressed={tab === value}
             onClick={() => setTab(value)}>
             {label}
           </button>
